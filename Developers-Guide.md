@@ -34,7 +34,7 @@ If you want to hook and thus record events from 32bit applications as well (reco
 To run all tests, simply choose _Test->Run All Tests_ in the menubar.
 
 ## Creating new modules
-See [Module developers guide](https://github.com/insightmind/MORR/wiki/)
+See [Module developers guide](../Module-developers-guide)
 
 # Browser Extension
 
