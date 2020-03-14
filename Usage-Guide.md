@@ -38,16 +38,49 @@ The configuration file is encoded using the JSON format and its file extension i
 {
   "MORR.Core.Modules.GlobalModuleConfiguration": {
     "EnabledModules": [
-      "MORR.Core.Data.Capture.Metadata.MetadataCapture",
+      "MORR.Core.Data.IntermediateFormat.Json.JsonIntermediateFormatSerializer",
+      "MORR.Core.Data.IntermediateFormat.Json.JsonIntermediateFormatDeserializer",
+      "MORR.Core.Data.Capture.Video.Desktop.DesktopCapture",
+      "MORR.Modules.WindowManagement.WindowManagementModule",
       "MORR.Modules.Keyboard.KeyboardModule",
-      "MORR.Modules.Webbrowser.WebbrowserModule"
+      "MORR.Modules.Mouse.MouseModule",
+      "MORR.Modules.Clipboard.ClipboardModule",
+	  "MORR.Modules.WebBrowser.WebBrowserModule"
     ]
   },
-  "MORR.Core.Recording.RecordingConfiguration": {
-    "Encoder": "MORR.Core.CLI.Output.OutputFormatter, CLI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+  "MORR.Core.Session.SessionConfiguration": {
+    "Encoders": [
+      "MORR.Core.Data.Transcoding.Json.JsonEncoder",
+      "MORR.Core.Data.Transcoding.Mpeg.MpegEncoder"
+    ],
+    "Decoders": [
+      "MORR.Core.Data.Transcoding.Json.JsonDecoder"
+    ],
+    "RecordingDirectory": "%userprofile%\\Videos\\MORR"
   },
-  "MORR.Modules.WebBrowser.WebBrowserModuleConfiguration, WebBrowser.MORR-Module, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": {
+  "MORR.Modules.Mouse.MouseModuleConfiguration": {
+    "SamplingRateInHz": 10,
+    "Threshold": 50
+  },
+  "MORR.Modules.WebBrowser.WebBrowserModuleConfiguration": {
     "UrlSuffix": "60024/"
+  },
+  "MORR.Core.Data.Transcoding.Json.JsonEncoderConfiguration": {
+    "RelativeFilePath": "event_data.json"
+  },
+  "MORR.Core.Data.Transcoding.Json.JsonDecoderConfiguration": {
+    "RelativeFilePath": "event_data.json"
+  },
+  "MORR.Core.Data.Transcoding.Mpeg.MpegEncoderConfiguration": {
+    "Width": 1920,
+    "Height": 1080,
+    "KiloBitsPerSecond": 4000,
+    "FramesPerSecond": 60,
+    "RelativeFilePath": "desktop_capture.mp4"
+  },
+  "MORR.Core.Data.Capture.Video.Desktop.DesktopCaptureConfiguration": {
+    "PromptUserForMonitorSelection": false,
+    "MonitorIndex": 0
   }
 }
 ```
@@ -68,16 +101,35 @@ The GlobalModuleConfiguration is responsible for module loading configuration. T
 
 Currently available modules:
 
-**MetadataCapture** 
+**DesktopCapture** 
 *(required)*
 
 Identifier: 
 
 ```
-MORR.Core.Data.Capture.Metadata.MetadataCapture
+MORR.Core.Data.Capture.Video.Desktop.DesktopCapture
 ```
 
-MetadataCapture is an internal module in MORR and is used to capture all generated events and offer them to the encoder. Therefore this module is required for correct operation.
+DesktopCapture is an internal module in MORR and is used to capture all generated events and offer them to the encoder. Therefore this module is required for correct operation.
+
+This module requires additional configuration entries. Configuration example:
+```
+"MORR.Core.Data.Capture.Video.Desktop.DesktopCaptureConfiguration": {
+  "PromptUserForMonitorSelection": false,
+  "MonitorIndex": 0
+}
+```
+
+**JsonIntermediateFormatSerializer** *(recommended)*  
+**JsonIntermediateFormatDeserializer** *(recommended)*
+
+Identifiers:
+```
+MORR.Core.Data.IntermediateFormat.Json.JsonIntermediateFormatSerializer
+MORR.Core.Data.IntermediateFormat.Json.JsonIntermediateFormatDeserializer
+```
+
+These (de-)serializers for the intermediate Json format are internal modules required for Json (de-)serialization. See also [Encoders](#Encoder-*(required)*) below.
 
 **KeyboardModule**
 *(optional)*
@@ -90,22 +142,67 @@ MORR.Modules.Keyboard.KeyboardModule
 
 The KeyboardModule detects keypresses on the keyboard and produces `KeyboardInteractEvents`. These are defined in the Functional Specifications Document in chapter 6.3.3.
 
-**WebbrowserModule**
+**WebBrowserModule**
 *(optional)*
 
 Identifier: 
 
 ```
-MORR.Modules.Webbrowser.WebbrowserModule
+MORR.Modules.Webbrowser.WebBrowserModule
 ```
 
 The Webbrowser Module detects BrowserEvents offered by the Webextension. For more information on how to use the WebBrowser Extension, please take a look at the upcoming chapter [Browser Extension](#Browser-Extension). The BrowserEvents are defined in the Functional Specification Document in chapter 6.3.5.
 
+This module requires additional configuration entries. Configuration example:
+```
+"MORR.Modules.WebBrowser.WebBrowserModuleConfiguration": {
+  "UrlSuffix": "60024/"
+}
+```
+
+**WindowManagementModule**
+*(optional)*
+
+Identifier: 
+```
+"MORR.Modules.WindowManagement.WindowManagementModule
+```
+
+The WindowManagement module detects events directly regarding application windows like window minimization. These events are defined in the Functional Specification Document in chapter 6.3.1.
+
+**MouseModule**
+*(optional)*
+
+Identifier: 
+```
+MORR.Modules.Mouse.MouseModule
+```
+
+The Mouse module is responsible for mouse-related events. These events are defined in the Functional Specification Document in chapter 6.3.2.
+
+This module requires additional configuration entries. Configuration example:
+```
+"MORR.Modules.Mouse.MouseModuleConfiguration": {
+  "SamplingRateInHz": 10,
+  "Threshold": 50
+}
+```
+
+**ClipboardModule**
+*(optional)*
+
+Identifier: 
+```
+MORR.Modules.Clipboard.ClipboardModule
+```
+
+The Clipboard module is responsible to record clipboard-related events. These events are defined in the Functional Specification Document in chapter 6.3.4.
+
 --
 
-### RecordingConfiguration 
+### SessionConfiguration 
 
-The RecordingConfiguration contains information about the encoder and decoder which should be used for recording or processing.
+The SessionConfiguration contains information about the encoder and decoder which should be used for recording or processing, as well as the recording directory. For an example refer to the complete [example](#example) at the beginning of this document.
 
 #### Encoder *(required)*
 
@@ -119,11 +216,41 @@ You can use this property to define the encoder(s) which should be used by the a
 
 Currently available encoders are:
 
-**OutputFormatter** *(viable for testing in CLI mode)*  
-**MORR.Core.Data.Transcoding.Json.JsonEncoder** *(recommended)*  
-**MORR.Core.Data.Transcoding.Mpeg.MpegEncoder** *(recommended)*
+**OutputFormatter** *(viable for testing in CLI mode)*
 
 The output formatter allows the CLI to show the recorded events via the commandline. Therefore it is encouraged to use this encoder when recording using the commandline. However no persistent file or container is created.
+
+**JsonEncoder** *(recommended)*
+
+Identifier: 
+```
+MORR.Core.Data.Transcoding.Json.JsonEncoder
+```
+
+This encoder requires additional configuration entries. Configuration example:
+```
+"MORR.Core.Data.Transcoding.Json.JsonDecoderConfiguration": {
+  "RelativeFilePath": "event_data.json"
+}
+```
+
+**MpegEncoder** *(recommended)*
+
+Identifier: 
+```
+MORR.Core.Data.Transcoding.Mpeg.MpegEncoder
+```
+
+This encoder requires additional configuration entries. Configuration example:
+```
+"MORR.Core.Data.Transcoding.Mpeg.MpegEncoderConfiguration": {
+  "Width": 1920,
+  "Height": 1080,
+  "KiloBitsPerSecond": 4000,
+  "FramesPerSecond": 60,
+  "RelativeFilePath": "desktop_capture.mp4"
+}
+```
 
 
 #### Decoder *(optional)*
@@ -137,6 +264,18 @@ Decoder
 Available decoders:
 
 **JsonDecoder**
+
+Identifier: 
+```
+MORR.Core.Data.Transcoding.Json.JsonDecoder
+```
+
+This encoder requires additional configuration entries. Configuration example:
+```
+"MORR.Core.Data.Transcoding.Json.JsonDecoderConfiguration": {
+  "RelativeFilePath": "event_data.json"
+}
+```
 
 ## CommandLineInterface
 
