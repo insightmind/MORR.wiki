@@ -66,10 +66,6 @@ MORR.Core.Modules.GlobalModuleConfiguration
 
 The GlobalModuleConfiguration is responsible for module loading configuration. Therefore the current configuration only offers a single property `EnabledModules`.
 
-Some identifiers need to specify the module it is located in as well as other properties such as `Version`, `Culture` and `PublicKeyToken`.
-
-This is currently a limitation that will likely be removed in a future version of the application. However in this version please always use `<YOUR_MODULE>, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null`.
-
 Currently available modules:
 
 **MetadataCapture** 
@@ -132,15 +128,19 @@ The output formatter allows the CLI to show the recorded events via the commandl
 
 #### Decoder *(optional)*
 
+Decoders are not necessary for normal operation, but may be used for new processing procedures by developers in the future.
+
 ```
 Decoder
 ```
 
-Currently there are no decoders present in this version. Therefore please do not use this property.
+Available decoders:
+
+**JsonDecoder**
 
 ## CommandLineInterface
 
-The main usage of the MORR application is currently possible only via the CommandLineInterface(CLI).
+The CLI can be used as an alternative to the graphical UI. It is mainly targeted at developers for debug and testing purposes.
 
 You can start the CLI by doing the following steps:
 
@@ -229,7 +229,7 @@ CLI process [-c|--config] [-i|--inputFile]  [-v|--verbose]
 CLI process -c config.morr -i recording.mp4 -v
 ```
 
-This will start a processing session with the given configuration file located at `/config.morr`, using the input mp4 file located at `/recording.mp4` and using verbose output.
+This will start a processing session with the given configuration file located at `./config.morr`, using the input mp4 file located at `/recording.mp4` and using verbose output.
 
 ## Browser Extension
 
