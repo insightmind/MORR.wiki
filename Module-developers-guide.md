@@ -4,7 +4,7 @@
 
 To create a module project, follow these steps:
 - Open the MORR solution in **Microsoft Visual Studio**
-- Rightclick the _Modules_ folder and choose _Add->New Project..._
+- Right-click the _Modules_ folder and choose _Add->New Project..._
 - In the template-selection, select **WPF Library (.NET Core)**. If this is not available, make sure you installed the **.NET Core SDK**.
 - In the next window, choose a name for your module. Make sure to set the _application/modules_ folder as your project's root directory and click _Create_.
 
@@ -26,6 +26,7 @@ namespace MORR.Modules.My {
             get => isActive;
             set
             {
+                isActive = value;
                 if (value)
                 {
                     //module activation logic
@@ -45,7 +46,7 @@ namespace MORR.Modules.My {
         }
         public static Guid Identifier { get; } = new Guid("00000000-0000-0000-0000-000000000000"); //enter a unique ID here
 
-        void Intialize(bool isEnabled) {
+        void Initialize(bool isEnabled) {
             /**
             * Your initializing logic.
             * If isEnabled is false, you might usually choose to do nothing here
@@ -99,7 +100,7 @@ As the module does not have the ability to provide events by itself, we will now
 ```
 namespace MORR.Modules.My.Producers
 {
-    public class MyProducer : DefaultEventqueue<MyEvent>
+    public class MyProducer : DefaultEventQueue<MyEvent>
     {
         public void StartCapture()
         {
