@@ -1,29 +1,9 @@
-# Main
+## MORR for Users
 
-This is the Wiki for this PSE Repo
+Users (end-users and administrators) may refer to the [usage guide](https://github.com/insightmind/MORR/wiki/Usage-Guide) for any questions regarding usage of the application.
 
-## Protocols
-Protocols of Meetings: 
+## MORR for developers
 
-- [Internal Meetings](https://github.com/insightmind/MORR/wiki/Internal-Meetings)
-- [Meetings](https://github.com/insightmind/MORR/wiki/Meetings)
+Developers interested in extending the core application may refer to the [developers guide](https://github.com/insightmind/MORR/wiki/Developers-Guide) for any questions regarding building and testing.
 
-## Questions
-Questions for Meetings: [Questions](https://github.com/insightmind/MORR/wiki/Questions)
-
-## Software Design
-Detail: [Detail](https://github.com/insightmind/MORR/wiki/The-planning-of-the-second-phase)
-
-Processing Tree Concept Structure: [Design.pdf](uploads/cb61485da660992ac56fc7599c674da2/Design.pdf)
-
-PlantUML styling: [Styling](https://github.com/insightmind/MORR/wiki/PlantUML-Styling)
-
-## Implementation
-
-[Definition of Done](https://github.com/insightmind/MORR/wiki/Definition-of-Done)
-
-## References
-
-Research Pages: [Datenbanken.xlsx](uploads/3b05636c77646769a6e8967f40eebbc3/Datenbanken.xlsx)
-
-You can find all useful links right here: [Useful Links](https://github.com/insightmind/MORR/wiki/Useful-Links)
+Developers interested in creating additional modules may refer to the [module developers guide](https://github.com/insightmind/MORR/wiki/Module-developers-guide) for any questions regarding creation of new modules.
