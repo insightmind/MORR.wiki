@@ -5,6 +5,13 @@
 To launch MORR with its default configuration, simply launch `UI.exe` in the application's directory.
 After the successful launch of the application you will find a tray icon in the taskbar of Windows. If you wish to customize the configuration first, see the section [Configuration File](#Configuration-File) below.
 
+### Startup parameters
+Following parameters can be passed to UI.exe when launching the application:
+
+- you can supply a custom configuration path
+- **no-force-german-ui** will set the language of the UI to english
+- Example using both: **UI.exe no-force-german-ui MyConfig.morr** to launch MORR with English locale and the configuration file "MyConfig.morr"
+
 ### User Interactions
 
 To open the menu, rightclick the trayicon. The menu allows you to
