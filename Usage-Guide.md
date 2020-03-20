@@ -387,7 +387,7 @@ To load the unpacked extension in Firefox, navigate to **about:debugging**, and,
 The extension is now loaded. To allow the extension to connect to the MORR main application, the communication port has to be set, see below.
 
 #### Google Chrome
-To load the unpacked extension in Google Chrome, navigate to **chrome://extensions** and activate **Developer mode** (top right corner). Next, click on **Load unpacked** and choose the folder containing the webxtension, usually called _./dist_ or _./debug_ after building (the whole folder, not a file inside it).
+To load the unpacked extension in Google Chrome, navigate to **chrome://extensions** and activate **Developer mode** (top right corner). Next, click on **Load unpacked** and choose the folder containing the webextension, usually called _./dist_ or _./debug_ after building (the whole folder, not a file inside it).
 The extension is now loaded. To allow the extension to connect to the MORR main application, the communication port has to be set, see below.
 
 #### Setting the communication port
