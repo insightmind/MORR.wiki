@@ -8,7 +8,7 @@ To install MORR, run the **MORR-Install.msi** after downloading it from the late
 
 This is what your installation directory will look like:
 
-![Installation directory](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Install.png)
+![Installation directory](https://github.com/insightmind/MORR/blob/develop/documents/screenshots/Install.png)
 
 ### Dependencies
 Before you can use MORR, you need to install the **.NET Core 3.1** runtime. You can either use the 64 bit installer (**windowsdesktop-runtime-3.1.1-win-x64.exe**) supplied with the release in the the **Runtimes** folder (located in your installation directory) or download it from Microsoft [here](https://download.visualstudio.microsoft.com/download/pr/3240250e-6fe0-4258-af69-85abef6c00de/e01ee0af6c65d894f4a02bdf6705ec7b/windowsdesktop-runtime-3.1.2-win-x64.exe).
@@ -32,12 +32,12 @@ The extension is now loaded. To allow the extension to connect to the MORR main 
 
 After loading the webextension, an icon will be added next to the address bar (**DC** stands for **Disconnected**):
 
-![Webextension Icon](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/WebexIcon.png)
+![Webextension Icon](https://github.com/insightmind/MORR/blob/develop/documents/screenshots/WebexIcon.png)
 
 #### Setting the communication port
 In order for the browser extension to be able to communicate with the MORR main application, a port (and optionally a directory) have to be set in the browser extension's options/preferences. In chrome those can be accessed on **chrome://extensions -> Details -> Extension Options**, or by right-clicking on the MORR extension icon next to the address bar and choosing **Options**. In Mozilla Firefox, navigate to **about:addons** instead and choose **Preferences** next to the MORR extension. Examples for valid port settings are `60024` and `60024/johndoe`. You can click **Set default port** followed by **Save** to use the default setting which will work with the default configuration of the main application.
 
-![Webextension configuration](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/WebexConfig.png)
+![Webextension configuration](https://github.com/insightmind/MORR/blob/develop/documents/screenshots/WebexConfig.png)
 
 You can check if your webextension's configuration is correct by starting a recording (see following section) and checking if the webextension icon turns red.
 
@@ -48,9 +48,9 @@ In most cases, you will want to run the UI application of MORR. To do so, start 
 
 The trayicon:
 
-![Tray Icon](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Trayicon.png)
+![Tray Icon](https://github.com/insightmind/MORR/blob/develop/documents/screenshots/Trayicon.png)
 
-![Tray icon in extended menu](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/TrayiconExtended.png)
+![Tray icon in extended menu](https://github.com/insightmind/MORR/blob/develop/documents/screenshots/TrayiconExtended.png)
 
 The traymenu can be opened by rightclicking on the tray icon. It provides following options:
 - Start/Stop recording
@@ -59,7 +59,7 @@ The traymenu can be opened by rightclicking on the tray icon. It provides follow
 
 The traymenu:
 
-![The tray menu](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Traymenu.png)
+![The tray menu](https://github.com/insightmind/MORR/blob/develop/documents/screenshots/Traymenu.png)
 
 #### Recording
 
@@ -70,7 +70,7 @@ Creating a recording is straightforward:
 
 The tray icon while recording:
 
-![The tray icon while recoring](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Recording.png)
+![The tray icon while recoring](https://github.com/insightmind/MORR/blob/develop/documents/screenshots/Recording.png)
 
 When starting a recording on **Windows 10 1809**, a new window will open after clicking **Start recording** which lets you choose a videosource<sup>1</sup>, being either a window or a monitor. In most cases, you will want to record a specific monitor. To do so, click on **Share your window**, choose **Share your display** and select the correct view. Afterwards, click **OK** to start recording.
 
@@ -78,7 +78,7 @@ When starting a recording on **Windows 10 1809**, a new window will open after c
 
 Screenshot of the video source selection:
 
-<img src="https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/SourceSelection.png" width="600">
+<img src="https://github.com/insightmind/MORR/blob/develop/documents/screenshots/SourceSelection.png" width="600">
 
 #### CLI
 MORR also ships with a CLI (Commandline Interface) as an alternative to the UI application. The two most relevant commands are:
@@ -96,7 +96,7 @@ To navigate to your recordings, open the traymenu and choose **Open recordings d
 
 The contents if your recordings directory may look similar to this (each folder is a unique recording):
 
-![Recordings Directory](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/RecordingDir.png)
+![Recordings Directory](https://github.com/insightmind/MORR/blob/develop/documents/screenshots/RecordingDir.png)
 
 ### Known issues with antivirus software
 As MORR observes a lot of information flowing through your operating system, some antivirus programs rate it as a threat and block or even delete it. If you are experiencing issues, check your antivirus reports and configure exceptions for MORR if necessary.
