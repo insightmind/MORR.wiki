@@ -14,7 +14,7 @@ This is what your installation directory will look like:
 Before you can use MORR, you need to install the **.NET Core 3.1** runtime. You can either use the 64 bit installer (**windowsdesktop-runtime-3.1.1-win-x64.exe**) supplied with the release in the the **Runtimes** folder (located in your installation directory) or download it from Microsoft [here](https://download.visualstudio.microsoft.com/download/pr/3240250e-6fe0-4258-af69-85abef6c00de/e01ee0af6c65d894f4a02bdf6705ec7b/windowsdesktop-runtime-3.1.2-win-x64.exe).
 
 ### Choosing the modules
-By default, all modules are enabled. If this is desired, no further action needs to be taken. If you want to disable some modules, open the **config.morr** in your **MORR** directory and remove the entries from the **EnabledModules** list at the beginning of the config.
+By default, all modules are enabled. If this is desired, no further action needs to be taken. If you want to disable some modules, open the **config.morr** in your **MORR** directory with a texteditor and remove the entries from the **EnabledModules** list at the beginning of the config.
 
 ### Installing the Webextension
 After running the MORR installation, the webextension will be located in the **MORR-Webextension** folder at your installation location.
