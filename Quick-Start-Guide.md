@@ -1,0 +1,54 @@
+# MORR Quick Start Guide
+This guide provides a short introduction to get started with MORR.
+For a full guide on how to use and configure MORR, visit the [Usage guide](Usage-Guide)
+
+## Setup
+### Dependencies
+Before you can install MORR, you need to install the **.NET Core 3.1** runtime. You can either use the installer supplied with the release in the the **Runtimes** folder or download it from Microsoft [here](https://download.visualstudio.microsoft.com/download/pr/3240250e-6fe0-4258-af69-85abef6c00de/e01ee0af6c65d894f4a02bdf6705ec7b/windowsdesktop-runtime-3.1.2-win-x64.exe).
+
+### Installing MORR
+To install MORR, simply run the **MORR-Install.msi** contained in the release folder. This will also create a desktop shortcut labeled **MORR**.
+
+### Choosing the modules
+By default, all modules are enabled. If this is desired, no further action needs to be taken. If you want to disable some modules, open the **config.morr** in your installation directory and remove the entries from the **EnabledModules** list at the beginning of the config.
+
+### Installing the Webextension
+Currently, the webextension may only be installed by loading it as temporary addon. To do so, follow these steps:
+
+#### Mozilla Firefox
+To load the unpacked extension in Firefox, navigate to **about:debugging**, and, if applicable, click on **This Firefox** (might not be necessary depending on your version). Then, choose the option **Load Temporary Add-on**, and then choose any file from the **MORR Webextension** folder (e.g. the _manifest.json_).
+
+The extension is now loaded. To allow the extension to connect to the MORR main application, the communication port has to be set, see below.
+
+#### Google Chrome
+To load the unpacked extension in Google Chrome, navigate to **chrome://extensions** and activate **Developer mode** (top right corner). Next, click on **Load unpacked** and choose the **MORR Webextension** folder.
+
+The extension is now loaded. To allow the extension to connect to the MORR main application, the communication port has to be set, see below.
+
+#### Setting the communication port
+In order for the browser extension to be able to communicate with the MORR main application, a port (and optionally a directory) have to be set in the browser extension's options/preferences. In chrome those can be accessed on **chrome://extensions -> Details -> Extension Options**, or by right-clicking on the MORR extension icon next to the address bar and choosing **Options**. In Mozilla Firefox, navigate to **about:addons** instead and choose **Preferences** next to the MORR extension. Examples for valid port settings are `60024` and `60024/johndoe`. You can click **Set default port** followed by **Save** to use the default setting which will work with the default configuration of the main application.
+
+## Using the application
+### Launching
+#### UI
+In most cases, you will want to run the UI application of MORR. To do so, start the **UI.exe** in the installation directory or use the automatically created desktop shortcut. When MORR has been started successfully, the MORR icon will show in your system tray.
+
+The tray icon can be opened by rightclicking on the tray icon. It provides following options:
+- Start/Stop recording
+- Open recordings directory
+- Exit
+
+When starting a recording on **Windows 10 1809**, a new window will open after clicking **Start recording** which lets you choose a videosource<sup>1</sup>, being either a window or a monitor. In most cases, you will want to record a specific monitor. To do so, click on **Share your window**, choose **Share your display** and select the correct view. Afterwards, click **OK** to start recording.
+
+**1**: This behavior can also explicitly be enabled in the configuration.
+
+#### CLI
+MORR also ships with a CLI (Commandline Interface) as an alternative to the UI application. The two most relevant commands are:
+```
+CLI validate [-c <filepath>|--config <filepath>] [-v|--verbose]
+```
+to validate a configuration file and
+```
+CLI record [-c <filepath>|--config <filepath>] [-v|--verbose]
+```
+to start a recording using the configuration at the specified path.
