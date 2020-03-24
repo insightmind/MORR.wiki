@@ -39,6 +39,8 @@ In order for the browser extension to be able to communicate with the MORR main 
 
 ![Webextension configuration](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/WebexConfig.png)
 
+You can check if your webextension's configuration is correct by starting a recording (see following section) and checking if the webextension icon turns red.
+
 ## Using the application
 ### Launching
 #### UI
