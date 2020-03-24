@@ -3,25 +3,30 @@ This guide provides a short introduction to get started with MORR.
 For a full guide on how to use and configure MORR, visit the [Usage guide](../Usage-Guide)
 
 ## Setup
-### Dependencies
-Before you can install MORR, you need to install the **.NET Core 3.1** runtime. You can either use the installer supplied with the release in the the **Runtimes** folder or download it from Microsoft [here](https://download.visualstudio.microsoft.com/download/pr/3240250e-6fe0-4258-af69-85abef6c00de/e01ee0af6c65d894f4a02bdf6705ec7b/windowsdesktop-runtime-3.1.2-win-x64.exe).
-
 ### Installing MORR
-To install MORR, simply run the **MORR-Install.msi** contained in the release folder. This will also create a desktop shortcut labeled **MORR**.
+To install MORR, run the **MORR-Install.msi** after downloading it from the latest [release](https://github.com/insightmind/MORR/releases). This will also create a desktop shortcut labeled **MORR.exe**.
+
+This is what your installation directory will look like:
+
+![Installation directory](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Install.png)
+
+### Dependencies
+Before you can use MORR, you need to install the **.NET Core 3.1** runtime. You can either use the 64 bit installer (**windowsdesktop-runtime-3.1.1-win-x64.exe**) supplied with the release in the the **Runtimes** folder (located in your installation directory) or download it from Microsoft [here](https://download.visualstudio.microsoft.com/download/pr/3240250e-6fe0-4258-af69-85abef6c00de/e01ee0af6c65d894f4a02bdf6705ec7b/windowsdesktop-runtime-3.1.2-win-x64.exe).
 
 ### Choosing the modules
-By default, all modules are enabled. If this is desired, no further action needs to be taken. If you want to disable some modules, open the **config.morr** in your installation directory and remove the entries from the **EnabledModules** list at the beginning of the config.
+By default, all modules are enabled. If this is desired, no further action needs to be taken. If you want to disable some modules, open the **config.morr** in your **MORR** directory and remove the entries from the **EnabledModules** list at the beginning of the config.
 
 ### Installing the Webextension
+After running the MORR installation, the webextension will be located in the **MORR-Webextension** folder at your installation location.
 Currently, the webextension may only be installed by loading it as temporary addon. To do so, follow these steps:
 
 #### Mozilla Firefox
-To load the unpacked extension in Firefox, navigate to **about:debugging**, and, if applicable, click on **This Firefox** (might not be necessary depending on your version). Then, choose the option **Load Temporary Add-on**, and then choose any file from the **MORR Webextension** folder (e.g. the _manifest.json_).
+To load the unpacked extension in Firefox, navigate to **about:debugging**, and, if applicable, click on **This Firefox** (might not be necessary depending on your version). Then, choose the option **Load Temporary Add-on**, and then choose any file from the **MORR-WebExtension** folder (e.g. the _manifest.json_).
 
 The extension is now loaded. To allow the extension to connect to the MORR main application, the communication port has to be set, see below.
 
 #### Google Chrome
-To load the unpacked extension in Google Chrome, navigate to **chrome://extensions** and activate **Developer mode** (top right corner). Next, click on **Load unpacked** and choose the **MORR Webextension** folder.
+To load the unpacked extension in Google Chrome, navigate to **chrome://extensions** and activate **Developer mode** (top right corner). Next, click on **Load unpacked** and choose the **MORR-WebExtension** folder.
 
 The extension is now loaded. To allow the extension to connect to the MORR main application, the communication port has to be set, see below.
 
@@ -79,3 +84,6 @@ To navigate to your recordings, open the traymenu and choose **Open recordings d
 The contents if your recordings directory may look similar to this (each folder is a unique recording):
 
 ![Recordings Directory](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/RecordingDir.png)
+
+### Known issues with antivirus software
+As MORR observes a lot of information flowing through your operating system, some antivirus programs rate it as a threat and block or even delete it. If you are experiencing issues, check your antivirus reports and configure exceptions for MORR if necessary.
