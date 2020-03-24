@@ -33,7 +33,7 @@ In order for the browser extension to be able to communicate with the MORR main 
 #### UI
 In most cases, you will want to run the UI application of MORR. To do so, start the **UI.exe** in the installation directory or use the automatically created desktop shortcut. When MORR has been started successfully, the MORR icon will show in your system tray.
 
-The tray icon can be opened by rightclicking on the tray icon. It provides following options:
+The traymenu can be opened by rightclicking on the tray icon. It provides following options:
 - Start/Stop recording
 - Open recordings directory
 - Exit
@@ -52,3 +52,6 @@ to validate a configuration file and
 CLI record [-c <filepath>|--config <filepath>] [-v|--verbose]
 ```
 to start a recording using the configuration at the specified path.
+
+### Viewing the recordings
+To navigate to your recordings, open the traymenu and choose **Open recordings directory**. Each recording has its own directory, containing a videofile and the Json encoded event data (when using the default configuration).
