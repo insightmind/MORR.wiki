@@ -61,13 +61,24 @@ The traymenu:
 
 ![The tray menu](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Traymenu.png)
 
-When starting a recording on **Windows 10 1809**, a new window will open after clicking **Start recording** which lets you choose a videosource<sup>1</sup>, being either a window or a monitor. In most cases, you will want to record a specific monitor. To do so, click on **Share your window**, choose **Share your display** and select the correct view. Afterwards, click **OK** to start recording.
+#### Recording
+
+Creating a recording is straightforward:
+- Open the traymenu and choose _Start Recording_.
+- Read the presented information and choose _accept_. The recording is now running as indicated by the yellow border around your screen as well as the trayicon's color being red.
+- To finish a recording, simply open the traymenu again and choose _Stop Recording_. In the following dialog, choose **Save** if you wish to keep the recording or **Discard** if it shall be deleted instead.
 
 The tray icon while recording:
 
 ![The tray icon while recoring](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Recording.png)
 
+When starting a recording on **Windows 10 1809**, a new window will open after clicking **Start recording** which lets you choose a videosource<sup>1</sup>, being either a window or a monitor. In most cases, you will want to record a specific monitor. To do so, click on **Share your window**, choose **Share your display** and select the correct view. Afterwards, click **OK** to start recording.
+
 **1**: This behavior can also explicitly be enabled in the configuration.
+
+Screenshot of the video source selection:
+
+<img src="https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/SourceSelection.png" width="600">
 
 #### CLI
 MORR also ships with a CLI (Commandline Interface) as an alternative to the UI application. The two most relevant commands are:
