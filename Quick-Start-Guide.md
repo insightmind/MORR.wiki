@@ -1,6 +1,6 @@
 # MORR Quick Start Guide
 This guide provides a short introduction to get started with MORR.
-For a full guide on how to use and configure MORR, visit the [Usage guide](../Usage-Guide)
+For a full guide on how to use and configure MORR, visit the [Usage guide](https://github.com/insightmind/MORR/wiki/Usage-Guide)
 
 ## Setup
 ### Installing MORR
