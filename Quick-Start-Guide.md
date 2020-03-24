@@ -1,6 +1,6 @@
 # MORR Quick Start Guide
 This guide provides a short introduction to get started with MORR.
-For a full guide on how to use and configure MORR, visit the [Usage guide](Usage-Guide)
+For a full guide on how to use and configure MORR, visit the [Usage guide](../Usage-Guide)
 
 ## Setup
 ### Dependencies
@@ -25,20 +25,40 @@ To load the unpacked extension in Google Chrome, navigate to **chrome://extensio
 
 The extension is now loaded. To allow the extension to connect to the MORR main application, the communication port has to be set, see below.
 
+After loading the webextension, an icon will be added next to the address bar (**DC** stands for **Disconnected**):
+
+![Webextension Icon](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/WebexIcon.png)
+
 #### Setting the communication port
 In order for the browser extension to be able to communicate with the MORR main application, a port (and optionally a directory) have to be set in the browser extension's options/preferences. In chrome those can be accessed on **chrome://extensions -> Details -> Extension Options**, or by right-clicking on the MORR extension icon next to the address bar and choosing **Options**. In Mozilla Firefox, navigate to **about:addons** instead and choose **Preferences** next to the MORR extension. Examples for valid port settings are `60024` and `60024/johndoe`. You can click **Set default port** followed by **Save** to use the default setting which will work with the default configuration of the main application.
+
+![Webextension configuration](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/WebexConfig.png)
 
 ## Using the application
 ### Launching
 #### UI
 In most cases, you will want to run the UI application of MORR. To do so, start the **UI.exe** in the installation directory or use the automatically created desktop shortcut. When MORR has been started successfully, the MORR icon will show in your system tray.
 
+The trayicon:
+
+![Tray Icon](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Trayicon.png)
+
+![Tray icon in extended menu](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/TrayiconExtended.png)
+
 The traymenu can be opened by rightclicking on the tray icon. It provides following options:
 - Start/Stop recording
 - Open recordings directory
 - Exit
 
+The traymenu:
+
+![The tray menu](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Traymenu.png)
+
 When starting a recording on **Windows 10 1809**, a new window will open after clicking **Start recording** which lets you choose a videosource<sup>1</sup>, being either a window or a monitor. In most cases, you will want to record a specific monitor. To do so, click on **Share your window**, choose **Share your display** and select the correct view. Afterwards, click **OK** to start recording.
+
+The tray icon while recording:
+
+![The tray icon while recoring](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/Recording.png)
 
 **1**: This behavior can also explicitly be enabled in the configuration.
 
@@ -55,3 +75,7 @@ to start a recording using the configuration at the specified path.
 
 ### Viewing the recordings
 To navigate to your recordings, open the traymenu and choose **Open recordings directory**. Each recording has its own directory, containing a videofile and the Json encoded event data (when using the default configuration).
+
+The contents if your recordings directory may look similar to this (each folder is a unique recording):
+
+![Recordings Directory](https://github.com/insightmind/MORR/blob/feature/205-add-quickstart-guide/documents/screenshots/RecordingDir.png)
