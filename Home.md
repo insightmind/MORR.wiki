@@ -1,6 +1,6 @@
 ## MORR for Users
 
-Users (end-users and administrators) may refer to the [usage guide](https://github.com/insightmind/MORR/wiki/Usage-Guide) for any questions regarding usage of the application.
+Users (end-users and administrators) may refer to the [usage guide](https://github.com/insightmind/MORR/wiki/Usage-Guide) for any questions regarding usage of the application. For a shortened explanation, refer to the [quick start guide](../Quick-Start-Guide).
 
 ## MORR for developers
 
